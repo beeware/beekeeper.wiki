@@ -16,7 +16,8 @@ Locally, you need to run `docker build -t beefore:v1 .` in the `beefore` directo
 from kubernetes import client, config
 config.load_kube_config() #pulls from local ~/.kube, which minikube populates
 v1=client.CoreV1Api()
-pod=client.V1Pod()pod.metadata=client.V1ObjectMeta(name="beefore")
+pod=client.V1Pod()
+pod.metadata=client.V1ObjectMeta(name="beefore")
 container=client.V1Container(name="beefore")
 container.image='beefore:v1'
 container.name='beefore'
